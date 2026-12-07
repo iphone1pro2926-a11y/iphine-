@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>العالمية للأجهزة الذكية | متجر الهواتف الذكية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f172a;
+            --secondary: #1e293b;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --danger: #ef4444;
+            --success: #10b981;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .promo-banner {
+            background: linear-gradient(90deg, #b91c1c, #dc2626, #b91c1c);
+            color: #fff;
+            text-align: center;
+            padding: 10px 15px;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: #fff;
+            padding: 22px 15px;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            color: #cbd5e1;
+            font-size: 0.95rem;
+        }
+
+        .badges {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #f8fafc;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .discount-tag {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--danger);
+            color: #fff;
+            font-weight: 800;
+            font-size: 0.8rem;
+            padding: 4px 10px;
+            border-radius: 8px;
+            z-index: 2;
+        }
+
+        .product-img-wrap {
+            background: #f1f5f9;
+            padding: 20px;
+            text-align: center;
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-img-wrap img {
+            max-height: 180px;
+            max-width: 100%;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .product-body {
+            padding: 18px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .specs-list {
+            list-style: none;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        .specs-list li {
+            padding: 4px 0;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .specs-list li:last-child {
+            border-bottom: none;
+        }
+
+        .specs-list strong {
+            color: var(--text-main);
+        }
+
+        .price-box {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            margin-bottom: 15px;
+            background: #f8fafc;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .current-price {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--success);
+        }
+
+        .old-price {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            text-decoration: line-through;
+        }
+
+        .btn-order {
+            width: 100%;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-order:hover {
+            background: var(--accent-hover);
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.75);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 20px 10px;
+        }
+
+        .modal-box {
+            background: #fff;
+            max-width: 600px;
+            margin: 0 auto;
+            border-radius: 16px;
+            padding: 24px;
+            position: relative;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: #f1f5f9;
+            border: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            color: var(--text-main);
+        }
+
+        .modal-header {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 12px;
+            margin-bottom: 18px;
+        }
+
+        .modal-header h2 {
+            font-size: 1.3rem;
+            color: var(--primary);
+        }
+
+        .selected-device-summary {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+            color: var(--primary);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            background: #fff;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .payment-instructions {
+            background: #fefce8;
+            border: 1px solid #fde047;
+            padding: 14px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .payment-instructions h4 {
+            color: #854d0e;
+            margin-bottom: 6px;
+        }
+
+        .copy-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #fff;
+            border: 1px dashed #ca8a04;
+            padding: 8px 10px;
+            border-radius: 6px;
+            margin-top: 8px;
+            font-family: monospace;
+            font-size: 0.85rem;
+            word-break: break-all;
+            gap: 8px;
+        }
+
+        .btn-copy {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            white-space: nowrap;
+        }
+
+        .legal-box {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            max-height: 130px;
+            overflow-y: auto;
+            margin-bottom: 12px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 18px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .checkbox-group input {
+            width: 18px;
+            height: 18px;
+            margin-top: 3px;
+            cursor: pointer;
+        }
+
+        .btn-whatsapp {
+            width: 100%;
+            background: #16a34a;
+            color: #fff;
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn-whatsapp:hover {
+            background: #15803d;
+        }
+
+        .error-msg {
+            color: var(--danger);
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: none;
+            background: #fef2f2;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #fecaca;
+        }
+
+        .success-redirect-box {
+            display: none;
+            background: #ecfdf5;
+            border: 1px solid #6ee7b7;
+            padding: 16px;
+            border-radius: 12px;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .success-redirect-box h3 {
+            color: #065f46;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .success-redirect-box p {
+            font-size: 0.88rem;
+            color: #047857;
+            margin-bottom: 12px;
+        }
+
+        .action-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .action-row a, .action-row button {
+            flex: 1;
+            min-width: 140px;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            border: none;
+        }
+
+        footer {
+            background: var(--primary);
+            color: #cbd5e1;
+            text-align: center;
+            padding: 25px 15px;
+            margin-top: 50px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="promo-banner">
+        🎉 عروض العام الجديد 2026 — خصم حقيقي 50% على جميع الأجهزة الذكية + شحن مجاني لجميع الدول العربية 🎉
+    </div>
+
+    <header>
+        <h1>العالمية للأجهزة الذكية</h1>
+        <p>📍 المملكة العربية السعودية - شارع المدينة المنورة</p>
+        <div class="badges">
+            <span class="badge">🚚 شحن مجاني لجميع الدول العربية</span>
+            <span class="badge">✅ أجهزة أصلية 100% بضمان الوكيل</span>
+            <span class="badge">💳 طرق دفع محلية ودولية معتمدة</span>
+        </div>
+    </header>
+
+    <div class="container">
+        <h2 class="section-title">قائمة الهواتف المشمولة بخصم 50%</h2>
+        <div class="products-grid" id="productsGrid"></div>
+    </div>
+
+    <div class="modal-overlay" id="orderModal">
+        <div class="modal-box">
+            <button class="close-modal" onclick="closeModal()">×</button>
+            <div class="modal-header">
+                <h2>إتمام الطلب والدفع</h2>
+            </div>
+
+            <div class="selected-device-summary">
+                <span id="modalDeviceName">اسم الجهاز</span>
+                <span id="modalDevicePrice" style="color: var(--success); font-size: 1.1rem;">$0</span>
+            </div>
+
+            <form id="checkoutForm" onsubmit="submitOrder(event)">
+                <div class="form-group">
+                    <label>الاسم الثلاثي الكامل *</label>
+                    <input type="text" id="fullName" placeholder="مثال: أحمد محمد العلي" required>
+                </div>
+
+                <div class="form-group">
+                    <label>رقم الهاتف الأساسي (واتساب) *</label>
+                    <input type="tel" id="phone1" placeholder="أدخل رقم الهاتف مع رمز الدولة" required>
+                </div>
+
+                <div class="form-group">
+                    <label>رقم هاتف بديل *</label>
+                    <input type="tel" id="phone2" placeholder="رقم هاتف احتياطي للتواصل عند التوصيل" required>
+                </div>
+
+                <div class="form-group">
+                    <label>دولة الشحن (شحن مجاني) *</label>
+                    <select id="countrySelect" onchange="handleCountryChange()" required>
+                        <option value="">-- اختر الدولة --</option>
+                        <option value="السعودية">المملكة العربية السعودية</option>
+                        <option value="الأردن">المملكة الأردنية الهاشمية</option>
+                        <option value="سوريا">الجمهورية العربية السورية</option>
+                        <option value="قطر">دولة قطر</option>
+                        <option value="الإمارات">الإمارات العربية المتحدة</option>
+                        <option value="دولة عربية أخرى">دولة عربية أخرى (شحن دولي مجاني)</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="governorateGroup" style="display: none;">
+                    <label>المحافظة / المنطقة *</label>
+                    <select id="governorateSelect"></select>
+                    <input type="text" id="otherCityInput" placeholder="اكتب اسم الدولة والمدينة بالتفصيل" style="display: none; margin-top: 8px;">
+                </div>
+
+                <div class="form-group">
+                    <label>العنوان التفصيلي (الحي / الشارع / أقرب معلم) *</label>
+                    <input type="text" id="detailedAddress" placeholder="أدخل عنوان الاستلام بدقة" required>
+                </div>
+
+                <div class="form-group">
+                    <label>طريقة الدفع المعتمدة *</label>
+                    <select id="paymentMethod" onchange="updatePaymentInstructions()" required>
+                        <option value="">-- اختر طريقة الدفع --</option>
+                        <option value="شام كاش (سوريا)">سوريا - تطبيق شام كاش (ShamCash)</option>
+                        <option value="محفظة أورنج موني (الأردن)">الأردن - محفظة أورنج موني (Orange Money)</option>
+                        <option value="Ooredoo Money (قطر)">قطر - تطبيق Ooredoo Money</option>
+                        <option value="stc pay (السعودية)">السعودية - تطبيق stc pay</option>
+                        <option value="Payit (الإمارات)">الإمارات - تطبيق Payit</option>
+                        <option value="فيزا كارد / تحويل معتمد">دفع إلكتروني معتمد (Visa / بطاقة بنكية)</option>
+                        <option value="الدفع عند الاستلام (عربون 50$)">الدفع عند الاستلام (يتطلب دفع عربون 50 دولار مسبقاً)</option>
+                    </select>
+                </div>
+
+                <div class="payment-instructions" id="paymentInstructions" style="display: none;"></div>
+
+                <div class="form-group">
+                    <label>الرقم المرجعي لعملية الدفع / رقم الحوالة (إلزامي لإتمام الطلب) *</label>
+                    <input type="text" id="paymentRef" placeholder="أدخل الرقم المرجعي الظاهر في إيصال التحويل أو الدفع" required>
+                </div>
+
+                <div class="legal-box">
+                    <strong>الشروط والأحكام القانونية الخاصة بالشحن والعربون (العالمية للأجهزة الذكية):</strong><br>
+                    1. <strong>سياسة الشحن:</strong> الشحن مجاني بالكامل لكافة المحافظات والدول العربية عبر شركات الشحن المعتمدة خلال 2 إلى 5 أيام عمل.<br>
+                    2. <strong>سياسة العربون والدفع عند الاستلام:</strong> في حال اختيار خدمة (الدفع عند الاستلام)، يلتزم المشتري بتحويل مبلغ عربون وقدره <strong>50 دولار أمريكي</strong> لضمان جدية الطلب وتغطية بوليصة التأمين والشحن الدولي، ويُخصم هذا المبلغ من إجمالي قيمة الجهاز عند الاستلام.<br>
+                    3. <strong>التحقق من الدفع:</strong> لا يُعد الطلب مؤكداً أو قيد التجهيز إلا بعد إتمام التحويل عبر القنوات المعتمدة وإدخال الرقم المرجعي الصحيح لعملية الدفع ومطابقته من قبل القسم المالي.<br>
+                    4. <strong>الضمان والاستبدال:</strong> جميع الأجهزة جديدة ومغلفة بتغليف المصنع الأصلي ومشمولة بضمان استبدال لمدة 14 يوماً ضد العيوب المصنعية.
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="termsCheckbox" required>
+                    <label for="termsCheckbox">أقرّ بأنني قرأت ووافقت على كافة الشروط والأحكام القانونية المتعلقة بالشحن وسياسة العربون (50$) وصحة الرقم المرجعي المدخل.</label>
+                </div>
+
+                <div class="error-msg" id="errorMsg"></div>
+
+                <button type="submit" class="btn-whatsapp">
+                    ✅ تأكيد الدفع وإرسال الطلب عبر واتساب
+                </button>
+
+                <div class="success-redirect-box" id="successBox">
+                    <h3>تم تجهيز تفاصيل طلبك بنجاح!</h3>
+                    <p>اضغط على الزر الأخضر بالأسفل لإرسال رسالة الطلب مباشرة إلى واتساب المتجر (+966 57 976 3593):</p>
+                    <div class="action-row">
+                        <a id="directWaLink" href="#" target="_blank" rel="noopener noreferrer" style="background: #16a34a; color: #fff;">فتح واتساب وإرسال الطلب</a>
+                        <button type="button" onclick="copyOrderSummary(this)" style="background: #0f172a; color: #fff;">نسخ نص الطلب</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p><strong>العالمية للأجهزة الذكية</strong> — المملكة العربية السعودية، شارع المدينة المنورة</p>
+        <p style="margin-top: 5px; font-size: 0.85rem;">جميع الحقوق محفوظة © 2026 | خدمة العملاء واتساب: 966579763593+</p>
+    </footer>
+
+    <script>
+        const WHATSAPP_NUMBER = "966579763593";
+
+        const products = [
+            {
+                id: 1,
+                name: "iPhone 11 Pro Max",
+                price: 220,
+                oldPrice: 440,
+                image: "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-11-pro-max-.jpg",
+                specs: {
+                    "الشاشة": "6.5 بوصة Super Retina XDR OLED",
+                    "المعالج": "Apple A13 Bionic سداسي النواة",
+                    "الكاميرا": "ثلاثية 12+12+12 ميجابكسل (تصوير 4K)",
+                    "البطارية": "3969 مللي أمبير - شحن سريع 18W",
+                    "الذاكرة": "256 جيجابايت / 4 جيجا رام"
+                }
+            },
+            {
+                id: 2,
+                name: "iPhone 12 Pro Max",
+                price: 240,
+                oldPrice: 480,
+                image: "https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-12-pro-max-.jpg",
+                specs: {
+                    "الشاشة": "6.7 بوصة Super Retina XDR OLED",
+                    "المعالج": "Apple A14 Bionic بتقنية
