@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>العالمية للأجهزة الذكية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--p:#0f172a;--a:#2563eb;--d:#dc2626;--s:#059669;--bg:#f8fafc;--c:#fff;--t:#0f172a;--m:#64748b;--b:#e2e8f0}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif}
+body{background:var(--bg);color:var(--t);line-height:1.6}
+.top{background:var(--d);color:#fff;text-align:center;padding:9px;font-weight:700;font-size:.9rem}
+header{background:var(--p);color:#fff;text-align:center;padding:20px 14px}
+header h1{font-size:1.65rem;font-weight:800}
+header p{color:#cbd5e1;font-size:.9rem}
+.badges{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:10px}
+.badge{background:rgba(255,255,255,.12);padding:4px 12px;border-radius:20px;font-size:.8rem}
+.wrap{max-width:1160px;margin:24px auto;padding:0 14px}
+h2.sec{text-align:center;font-size:1.4rem;font-weight:800;margin-bottom:20px;color:var(--p)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:16px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.tag{position:absolute;top:10px;right:10px;background:var(--d);color:#fff;font-size:.75rem;font-weight:800;padding:3px 9px;border-radius:8px}
+.imgbox{height:190px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;padding:14px}
+.imgbox img{max-height:160px;max-width:100%;object-fit:contain}
+.body{padding:15px;display:flex;flex-direction:column;flex:1}
+.name{font-size:1.1rem;font-weight:800;margin-bottom:8px}
+.specs{list-style:none;font-size:.82rem;color:var(--m);margin-bottom:12px;flex:1}
+.specs li{padding:3px 0;border-bottom:1px dashed var(--b)}
+.specs li:last-child{border:none}
+.specs b{color:var(--t)}
+.price{display:flex;align-items:center;gap:10px;background:#f8fafc;padding:8px 12px;border-radius:10px;margin-bottom:12px}
+.now{font-size:1.25rem;font-weight:800;color:var(--s)}
+.was{font-size:.88rem;color:var(--m);text-decoration:line-through}
+.btn{width:100%;border:none;border-radius:10px;padding:11px;font-weight:800;font-size:.95rem;color:#fff;background:var(--a);cursor:pointer}
+.modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.75);z-index:99;overflow-y:auto;padding:16px 10px}
+.box{background:#fff;max-width:560px;margin:auto;border-radius:16px;padding:20px;position:relative}
+.x{position:absolute;top:12px;left:12px;width:32px;height:32px;border-radius:50%;border:none;background:#f1f5f9;font-size:1.2rem;font-weight:800;cursor:pointer}
+.sum{background:#eff6ff;border:1px solid #bfdbfe;padding:10px 12px;border-radius:10px;margin:12px 0;display:flex;justify-content:space-between;font-weight:800}
+.f{margin-bottom:12px}
+.f label{display:block;font-size:.86rem;font-weight:700;margin-bottom:4px}
+.f input,.f select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:.9rem;background:#fff}
+.pay{display:none;background:#fefce8;border:1px solid #fde047;padding:12px;border-radius:10px;margin-bottom:12px;font-size:.86rem}
+.cp{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1px dashed #ca8a04;padding:7px 10px;border-radius:8px;margin-top:6px;font-family:monospace;word-break:break-all}
+.cp button{background:var(--p);color:#fff;border:none;border-radius:6px;padding:4px 9px;font-size:.76rem;cursor:pointer}
+.terms{background:#f8fafc;border:1px solid var(--b);border-radius:8px;padding:10px;font-size:.78rem;color:var(--m);max-height:115px;overflow-y:auto;margin-bottom:10px}
+.agree{display:flex;align-items:flex-start;gap:8px;font-size:.84rem;font-weight:700;margin-bottom:12px}
+.agree input{width:18px;height:18px;margin-top:2px}
+.wa{width:100%;border:none;border-radius:10px;padding:13px;font-size:1rem;font-weight:800;color:#fff;background:#16a34a;cursor:pointer}
+.err{display:none;background:#fef2f2;color:var(--d);border:1px solid #fecaca;padding:8px 12px;border-radius:8px;font-size:.84rem;font-weight:700;margin-bottom:10px}
+.ok{display:none;background:#ecfdf5;border:1px solid #6ee7b7;padding:12px;border-radius:10px;margin-top:12px;text-align:center}
+.ok a,.ok button{display:inline-block;margin-top:8px;padding:8px 12px;border-radius:8px;font-weight:800;font-size:.86rem;text-decoration:none;border:none;cursor:pointer}
+footer{background:var(--p);color:#cbd5e1;text-align:center;padding:20px 12px;margin-top:36px;font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="top">🎉 عروض العام الجديد 2026 — خصم 50% على جميع الأجهزة + شحن مجاني لجميع الدول العربية 🎉</div>
+<header>
+  <h1>العالمية للأجهزة الذكية</h1>
+  <p>📍 المملكة العربية السعودية - شارع المدينة المنورة</p>
+  <div class="badges">
+    <span class="badge">🚚 شحن مجاني لكل الدول العربية</span>
+    <span class="badge">✅ أجهزة أصلية بضمان الوكيل</span>
+    <span class="badge">💳 محافظ إلكترونية وفيزا كارد</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <h2 class="sec">قائمة الهواتف المشمولة بخصم 50%</h2>
+  <div class="grid" id="grid"></div>
+</main>
+
+<div class="modal" id="modal">
+  <div class="box">
+    <button class="x" type="button" onclick="closeM()">×</button>
+    <h3>إتمام الطلب وتأكيد الدفع</h3>
+    <div class="sum"><span id="mN"></span><span id="mP" style="color:var(--s)"></span></div>
+    <form onsubmit="sendOrder(event)">
+      <div class="f"><label>الاسم الثلاثي *</label><input id="name" required placeholder="الاسم الثلاثي"></div>
+      <div class="f"><label>رقم الهاتف الأساسي *</label><input id="p1" type="tel" required placeholder="رقم الهاتف"></div>
+      <div class="f"><label>رقم هاتف بديل *</label><input id="p2" type="tel" required placeholder="رقم هاتف بديل"></div>
+      <div class="f">
+        <label>دولة الشحن (شحن مجاني) *</label>
+        <select id="country" onchange="chgCountry()" required>
+          <option value="">-- اختر الدولة --</option>
+          <option value="السعودية">السعودية</option>
+          <option value="الأردن">الأردن</option>
+          <option value="سوريا">سوريا</option>
+          <option value="قطر">قطر</option>
+          <option value="الإمارات">الإمارات</option>
+          <option value="دولة عربية أخرى">دولة عربية أخرى</option>
+        </select>
+      </div>
+      <div class="f" id="govBox" style="display:none">
+        <label>المحافظة / المدينة *</label>
+        <select id="gov"></select>
+        <input id="otherCity" placeholder="اكتب الدولة والمدينة" style="display:none;margin-top:8px">
+      </div>
+      <div class="f"><label>العنوان التفصيلي *</label><input id="addr" required placeholder="الحي / الشارع / أقرب معلم"></div>
+      <div class="f">
+        <label>طريقة الدفع *</label>
+        <select id="paySel" onchange="chgPay()" required>
+          <option value="">-- اختر طريقة الدفع --</option>
+          <option value="شام كاش (سوريا)">سوريا - شام كاش (ShamCash)</option>
+          <option value="أورنج موني (الأردن)">الأردن - محفظة أورنج موني (Orange Money)</option>
+          <option value="Ooredoo Money (قطر)">قطر - Ooredoo Money</option>
+          <option value="stc pay (السعودية)">السعودية - stc pay</option>
+          <option value="Payit (الإمارات)">الإمارات - Payit</option>
+          <option value="فيزا كارد">فيزا كارد (Visa Card)</option>
+          <option value="الدفع عند الاستلام (عربون 50$)">الدفع عند الاستلام (عربون 50 دولار)</option>
+        </select>
+      </div>
+      <div class="pay" id="payBox"></div>
+      <div class="f"><label>الرقم المرجعي لعملية الدفع (إلزامي) *</label><input id="ref" required placeholder="أدخل الرقم المرجعي للتحويل أو الدفع"></div>
+      <div class="terms">
+        <strong>الشروط والأحكام القانونية للشحن والعربون:</strong><br>
+        1. الشحن مجاني بالكامل لجميع الدول والمحافظات العربية.<br>
+        2. في الدفع عند الاستلام يُحوّل عربون <strong>50 دولار</strong> مسبقاً لضمان جدية الطلب والشحن، ويُخصم من إجمالي السعر عند الاستلام.<br>
+        3. لا يُعتمد الطلب إلا بعد إدخال الرقم المرجعي الصحيح لعملية الدفع والموافقة على هذه الشروط.
+      </div>
+      <div class="agree"><input type="checkbox" id="agree" required><label for="agree">أوافق على الشروط والأحكام القانونية الخاصة بالشحن والعربون (50$) وصحة الرقم المرجعي.</label></div>
+      <div class="err" id="err"></div>
+      <button class="wa" type="submit">✅ تأكيد الدفع وإرسال الطلب عبر واتساب</button>
+      <div class="ok" id="ok">
+        <div style="font-weight:800;color:#065f46">تم تجهيز الطلب بنجاح!</div>
+        <a id="waLink" href="#" target="_blank" rel="noopener noreferrer" style="background:#16a34a;color:#fff">إرسال إلى واتساب (+966 57 976 3593)</a>
+        <button type="button" onclick="cpMsg(this)" style="background:var(--p);color:#fff">نسخ نص الطلب</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<footer>
+  <div><strong>العالمية للأجهزة الذكية</strong> — السعودية، شارع المدينة المنورة</div>
+  <div style="margin-top:4px;font-size:.82rem">واتساب: +966 57 976 3593</div>
+</footer>
+
+<script>
+const WA="966579763593",SHAM="90b034fd269631f01a2e3990ac2c06c0",ORG="0773040556",STC="0579763593";
+const P=[
+  {n:"iPhone 11 Pro Max",p:220,o:440,i:"https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-11-pro-max-.jpg",s:["الشاشة: 6.5 OLED","المعالج: A13 Bionic","الكاميرا: ثلاثية 12MP 4K","البطارية: 3969mAh","الذاكرة: 256GB / 4GB RAM"]},
+  {n:"iPhone 12 Pro Max",p:240,o:480,i:"https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-12-pro-max-.jpg",s:["الشاشة: 6.7 OLED","المعالج: A14 Bionic","الكاميرا: 12MP + LiDAR","البطارية: 3687mAh MagSafe","الذاكرة: 256GB / 6GB RAM"]},
+  {n:"iPhone 13 Pro Max",p:260,o:520,i:"https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-13-pro-max.jpg",s:["الشاشة: 6.7 OLED 120Hz","المعالج: A15 Bionic","الكاميرا: ثلاثية 12MP","البطارية: 4352mAh","الذاكرة: 256GB / 6GB RAM"]},
+  {n:"iPhone 14 Pro Max",p:280,o:560,i:"https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-14-pro-max-.jpg",s:["الشاشة: 6.7 Dynamic Island","المعالج: A16 Bionic","الكاميرا: رئيسية 48MP","البطارية: 4323mAh","الذاكرة: 256GB / 6GB RAM"]},
+  {n:"iPhone 15 Pro Max",p:300,o:600,i:"https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15-pro-max.jpg",s:["الشاشة: 6.7 تيتانيوم 120Hz","المعالج: A17 Pro","الكاميرا: 48MP + زوم 5x","المنفذ: USB-C / 4441mAh","الذاكرة: 256GB / 8GB RAM"]},
+  {n:"iPhone 16 Pro Max",p:340,o:680,i:"https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-16-pro-max.jpg",s:["الشاشة: 6.9 XDR","المعالج: A18 Pro","الكاميرا: 48MP + 48MP","البطارية: 4685mAh","الذاكرة: 256GB / 8GB RAM"]},
+  {n:"iPhone 17 Pro Max",p:390,o:780,i:"https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-16-pro-max.jpg",s:["الشاشة: 6.9 ProMotion","المعالج: A19 Pro","الكاميرا: ثلاثية 48MP","البطارية: 4800mAh","الذاكرة: 512GB / 12GB RAM"]},
+  {n:"iPhone 18 Pro Max",p:490,o:980,i:"https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-16-pro-max.jpg",s:["الشاشة: 6.9 OLED 120Hz","المعالج: A20 Pro","الكاميرا: رئيسية 48MP","البطارية: 5000mAh","الذاكرة: 512GB / 12GB RAM"]},
+  {n:"Samsung Galaxy S25 Ultra",p:450,o:900,i:"https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s25-ultra-sm-s938.jpg",s:["الشاشة: 6.9 AMOLED 2X","المعالج: Snapdragon 8 Elite","الكاميرا: رباعية 200MP","القلم والبطارية: S Pen / 5000mAh","الذاكرة: 512GB / 12GB RAM"]}
+];
+const G={
+  "السعودية":["الرياض","جدة","مكة المكرمة","المدينة المنورة","الدمام","الخبر","الطائف","تبوك","أبها","حائل","جازان","نجران","القصيم"],
+  "الأردن":["عمان","إربد","الزرقاء","المفرق","جرش","عجلون","البلقاء","مادبا","الكرك","الطفيلة","معان","العقبة"],
+  "سوريا":["دمشق","ريف دمشق","حلب","حمص","حماة","اللاذقية","طرطوس","إدلب","دير الزور","الحسكة","الرقة","درعا","السويداء","القنيطرة"],
+  "قطر":["الدوحة","الريان","الوكرة","أم صلال","الخور","الشمال","الضعاين","الشيحانية"],
+  "الإمارات":["دبي","أبوظبي","الشارقة","عجمان","رأس الخيمة","الفجيرة","أم القيوين","العين"]
+};
+let curN="",curP=0,lastT="";
+document.getElementById("grid").innerHTML=P.map((x,i)=>`<div class="card"><span class="tag">خصم 50%</span><div class="imgbox"><img src="${x.i}" alt="${x.n}" loading="lazy"></div><div class="body"><div class="name">${x.n}</div><ul class="specs">${x.s.map(z=>{const[k,v]=z.split(": ");return`<li><b>${k}:</b> ${v}</li>`}).join("")}</ul><div class="price"><span class="now">$${x.p}</span><span class="was">$${x.o}</span></div><button class="btn" type="button" onclick="openM(${i})">اطلب الجهاز الآن</button></div></div>`).join("");
+function openM(i){curN=P[i].n;curP=P[i].p;mN.textContent=curN;mP.textContent=`$${curP} (شحن مجاني)`;err.style.display="none";ok.style.display="none";modal.style.display="block";chgPay()}
+function closeM(){modal.style.display="none"}
+function chgCountry(){const c=country.value;if(!c){govBox.style.display="none";chgPay();return}govBox.style.display="block";if(G[c]){gov.style.display="block";gov.required=true;otherCity.style.display="none";otherCity.required=false;gov.innerHTML=`<option value="">-- اختر المحافظة في ${c} --</option>`+G[c].map(v=>`<option value="${v}">${v}</option>`).join("")}else{gov.style.display="none";gov.required=false;otherCity.style.display="block";otherCity.required=true}chgPay()}
+function cpText(t,b){const done=()=>{const o=b.textContent;b.textContent="تم النسخ ✓";setTimeout(()=>b.textContent=o,1600)};if(navigator.clipboard)navigator.clipboard.writeText(t).then(done).catch(()=>fb(t,done));else fb(t,done)}
+function fb(t,done){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");document.body.removeChild(a);done()}
+function chgPay(){const m=paySel.value,c=country.value;if(!m){payBox.style.display="none";return}payBox.style.display="block";if(m==="شام كاش (سوريا)")payBox.innerHTML=`حوّل <b>$${curP}</b> عبر شام كاش على الكود:<div class="cp"><span>${SHAM}</span><button type="button" onclick="cpText('${SHAM}',this)">نسخ</button></div>`;else if(m==="أورنج موني (الأردن)")payBox.innerHTML=`حوّل ما يعادل <b>$${curP}</b> عبر أورنج موني على الرقم:<div class="cp"><span>${ORG}</span><button type="button" onclick="cpText('${ORG}',this)">نسخ</button></div>`;else if(m==="Ooredoo Money (قطر)")payBox.innerHTML=`حوّل <b>$${curP}</b> عبر Ooredoo Money (واتساب +${WA}) ثم أدخل الرقم المرجعي.`;else if(m==="stc pay (السعودية)")payBox.innerHTML=`حوّل ما يعادل <b>$${curP}</b> عبر stc pay على الرقم:<div class="cp"><span>${STC}</span><button type="button" onclick="cpText('${STC}',this)">نسخ</button></div>`;else if(m==="Payit (الإمارات)")payBox.innerHTML=`حوّل <b>$${curP}</b> عبر Payit ثم أدخل الرقم المرجعي.`;else if(m==="فيزا كارد")payBox.innerHTML=`أدخل رقم العملية البنكية أو اكتب <b>طلب رابط فيزا</b> في خانة الرقم المرجعي لمبلغ <b>$${curP}</b>.`;else if(m==="الدفع عند الاستلام (عربون 50$)"){if(c==="سوريا")payBox.innerHTML=`🇸🇾 عربون <b>50$</b> عبر شام كاش (والمتبقي <b>$${curP-50}</b> عند الاستلام):<div class="cp"><span>${SHAM}</span><button type="button" onclick="cpText('${SHAM}',this)">نسخ كود شام كاش</button></div>`;else payBox.innerHTML=`عربون <b>50$</b> مسبقاً (والمتبقي <b>$${curP-50}</b> عند الاستلام):<div class="cp"><span>شام كاش: ${SHAM}</span><button type="button" onclick="cpText('${SHAM}',this)">نسخ</button></div><div style="margin-top:6px">أورنج موني الأردن: <b>${ORG}</b> | stc pay السعودية: <b>${STC}</b> | قطر/الإمارات: <b>Ooredoo Money / Payit</b></div>`}}
+function cpMsg(b){if(lastT)cpText(lastT,b)}
+function sendOrder(e){e.preventDefault();err.style.display="none";const n=name.value.trim(),a1=p1.value.trim(),a2=p2.value.trim(),c=country.value,g=G[c]?gov.value:otherCity.value.trim(),ad=addr.value.trim(),pm=paySel.value,rf=ref.value.trim();if(!n||!a1||!a2||!c||!g||!ad||!pm){err.textContent="⚠️ يرجى تعبئة جميع الحقول المطلوبة.";err.style.display="block";return}if(rf.length<3){err.textContent="⚠️ لا يتم الشراء إلا بعد إدخال الرقم المرجعي لعملية الدفع.";err.style.display="block";return}if(!agree.checked){err.textContent="⚠️ يجب الموافقة على الشروط والأحكام القانونية للشحن والعربون.";err.style.display="block";return}const st=pm==="الدفع عند الاستلام (عربون 50$)"?`عربون 50$ (المتبقي عند الاستلام: $${curP-50})`:`مدفوع بالكامل: $${curP}`;lastT=`🛍️ *طلب جديد - العالمية للأجهزة الذكية*\n📍 *الموقع:* السعودية - شارع المدينة المنورة\n📱 *الجهاز:* ${curN}\n💰 *السعر بعد خصم 50%:* $${curP} (شحن مجاني)\n👤 *الاسم الثلاثي:* ${n}\n📞 *الهاتف الأساسي:* ${a1}\n📱 *الهاتف البديل:* ${a2}\n🌍 *الدولة:* ${c}\n🏙️ *المحافظة:* ${g}\n🏠 *العنوان:* ${ad}\n💳 *طريقة الدفع:* ${pm}\n💵 *حالة الدفع:* ${st}\n🧾 *الرقم المرجعي:* ${rf}\n✅ *موافق على الشروط القانونية للشحن والعربون.*`;const u=`https://api.whatsapp.com/send?phone=${WA}&text=${encodeURIComponent(lastT)}`;waLink.href=u;ok.style.display="block";window.open(u,"_blank","noopener,noreferrer")}
+</script>
+</body>
+</html>
